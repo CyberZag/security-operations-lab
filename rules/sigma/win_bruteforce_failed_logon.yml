@@ -1,0 +1,35 @@
+title: Windows brute force against one account
+id: 2f9b6c31-8a44-4d0e-b7c1-5e3a9d6f0c22
+status: experimental
+description: >
+  Many failed logons (4625) for one account from one source address in five
+  minutes. The threshold is a lab starting point. Count it in your SIEM and
+  change it after you see a normal week in the lab. This is not a measured
+  baseline from a production network.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  filter_machine:
+    TargetUserName|endswith: "$"
+  condition: selection and not filter_machine | count() by TargetUserName, IpAddress > 10
+timeframe: 5m
+fields:
+  - TargetUserName
+  - IpAddress
+  - Status
+  - SubStatus
+falsepositives:
+  - A service retrying one bad password in a tight loop
+  - A user or a script you are testing in this lab
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110.001

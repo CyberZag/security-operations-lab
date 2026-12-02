@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Pytest
+        run: pytest
+
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PSScriptAnalyzer and Pester
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          Install-Module Pester -MinimumVersion 5.5.0 -MaximumVersion 5.99.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          $settings = Join-Path (Get-Location) 'tools/hardening/PSScriptAnalyzerSettings.psd1'
+          $findings = Invoke-ScriptAnalyzer -Path 'tools/hardening/Get-LabHardeningReport.ps1' -Settings $settings -Severity Warning,Error
+          if ($findings) {
+            $findings | Format-Table -AutoSize | Out-String | Write-Output
+            exit 1
+          }
+          Invoke-Pester -Path 'tools/hardening/tests' -CI

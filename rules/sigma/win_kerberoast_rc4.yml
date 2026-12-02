@@ -1,0 +1,38 @@
+title: Kerberos service ticket requested with RC4
+id: e4a7c2b9-1f36-4d58-8a60-3c9e5b1d8a66
+status: experimental
+description: >
+  Event 4769 with ticket encryption type 0x17 (RC4-HMAC) and a success
+  status, excluding krbtgt and computer accounts. RC4 tickets are easier to
+  crack offline than AES tickets. Some legacy services still request RC4.
+  Baseline those names in your lab before you page on this rule.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4769
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: "0x17"
+    Status: "0x0"
+  filter_krbtgt:
+    ServiceName: "krbtgt"
+  filter_machine:
+    ServiceName|endswith: "$"
+  condition: selection and not filter_krbtgt and not filter_machine
+fields:
+  - ServiceName
+  - TargetUserName
+  - IpAddress
+  - TicketEncryptionType
+falsepositives:
+  - A legacy application in the lab that cannot use AES
+  - Your own Kerberos exercise
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1558.003

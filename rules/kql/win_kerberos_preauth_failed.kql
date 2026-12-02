@@ -1,0 +1,10 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// 4771 status 0x18 is KDC_ERR_PREAUTH_FAILED. Aggregate before you page.
+SecurityEvent
+| where TimeGenerated > ago(1d)
+| where EventID == 4771
+| extend Status = tostring(Status)
+| where Status in ("0x18", "0X18")
+| summarize Failed = count() by TargetUserName, IpAddress, bin(TimeGenerated, 5m)
+| where Failed > 10

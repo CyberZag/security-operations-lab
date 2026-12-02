@@ -1,0 +1,10 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// 4625 brute-force pattern. Starting point: 10 failures, one account, one source, 5 minutes.
+SecurityEvent
+| where TimeGenerated > ago(1d)
+| where EventID == 4625
+| where TargetUserName !endswith "$"
+| summarize Failed = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by TargetUserName, IpAddress, bin(TimeGenerated, 5m)
+| where Failed > 10

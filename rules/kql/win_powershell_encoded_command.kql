@@ -1,0 +1,10 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// 4104 is script block logging. It usually lands in the Event table, not SecurityEvent.
+// Change the table name if your collector uses a different one. Read the block before you conclude anything.
+Event
+| where TimeGenerated > ago(1d)
+| where EventID == 4104
+| extend Blob = tostring(EventData)
+| where Blob has_any ("-enc", "-encodedcommand", "frombase64string", "invoke-expression", "downloadstring")
+| project TimeGenerated, Computer, Blob

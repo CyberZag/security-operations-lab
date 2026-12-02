@@ -1,0 +1,25 @@
+title: Phishparse report band is high
+id: e8b1d045-2c67-4a9e-b3f1-0d6a8c5e7b24
+status: experimental
+description: >
+  The lab parser scored a message in the high band (50 to 100). The score
+  is a heuristic. Open the report and read the findings before you contain
+  anything. See docs/phishing/triage-playbook.md.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1566/
+logsource:
+  product: seclab
+  service: phishparse
+detection:
+  selection:
+    band: high
+  condition: selection
+falsepositives:
+  - The synthetic credential-lure sample in this repository
+  - A newsletter that fails DMARC and also trips the urgency words
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1566

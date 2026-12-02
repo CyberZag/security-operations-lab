@@ -1,0 +1,8 @@
+{"timestamp":"2026-12-02T15:00:00Z","host":"LAB-DC01","channel":"Security","event_id":4625,"user":"alice","src_ip":"10.10.10.10","message":"synthetic fixture failed logon","synthetic":true}
+{"timestamp":"2026-12-02T15:00:30Z","host":"LAB-DC01","channel":"Security","event_id":4625,"user":"bob","src_ip":"10.10.10.10","message":"synthetic fixture failed logon","synthetic":true}
+{"timestamp":"2026-12-02T15:01:00Z","host":"LAB-DC01","channel":"Security","event_id":4625,"user":"alice","src_ip":"10.10.10.10","message":"synthetic fixture failed logon","synthetic":true}
+{"timestamp":"2026-12-02T15:01:30Z","host":"LAB-DC01","channel":"Security","event_id":4771,"user":"carol","src_ip":"10.10.10.10","message":"synthetic fixture preauth failed","synthetic":true}
+{"timestamp":"2026-12-02T15:02:00Z","host":"LAB-DC01","channel":"Security","event_id":4624,"user":"alice","src_ip":"10.10.10.30","message":"synthetic fixture success","synthetic":true}
+{"timestamp":"2026-12-02T15:03:00Z","host":"LAB-WS01","channel":"Security","event_id":4732,"user":"alice","src_ip":"10.10.10.30","message":"synthetic fixture local group","synthetic":true}
+{"timestamp":"2026-12-02T15:04:00Z","host":"LAB-WS01","channel":"Microsoft-Windows-PowerShell/Operational","event_id":4104,"user":"alice","src_ip":null,"message":"synthetic fixture script block -enc AA==","synthetic":true}
+{"timestamp":"2026-12-02T15:05:00Z","host":"LAB-WEB01","channel":"web","event_id":null,"user":null,"src_ip":"10.10.10.10","message":"GET /../../etc/passwd HTTP/1.1","synthetic":true}

@@ -1,0 +1,10 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// Optional Microsoft 365 Defender / Sentinel path. It does nothing until EmailEvents exists.
+// Confirm AuthenticationDetails against the current EmailEvents schema.
+EmailEvents
+| where Timestamp > ago(1d)
+| where EmailDirection == "Inbound"
+| extend Auth = parse_json(tostring(AuthenticationDetails))
+| where tostring(Auth.DMARC) == "fail" or tostring(Auth.SPF) == "fail"
+| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderDisplayName, Subject, DeliveryAction, Auth

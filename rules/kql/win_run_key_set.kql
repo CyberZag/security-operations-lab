@@ -1,0 +1,9 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// Sysmon event 13 on Run or RunOnce. The Event table name depends on the collector.
+Event
+| where TimeGenerated > ago(7d)
+| where Source == "Microsoft-Windows-Sysmon"
+| where EventID == 13
+| where EventData has "CurrentVersion\\Run"
+| project TimeGenerated, Computer, EventData

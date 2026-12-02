@@ -1,0 +1,212 @@
+<!--
+  Lab starter rules for Wazuh 4.x.
+  Rule IDs 100110-100199 are reserved by this repo. Change them if your
+  manager already uses that range.
+  Field names follow the Windows eventchannel decoder (win.system.eventID,
+  win.eventdata.*). Confirm every rule with wazuh-logtest against an event
+  from your own lab before you depend on it. Parent groups such as
+  "windows" and "web" are set by the stock ruleset; if logtest shows a
+  different group, update if_group to match that output.
+  These rules are starting points. They are not tuned to a production
+  environment, and this file does not record how many times they have fired.
+-->
+<group name="lab,">
+
+  <rule id="100110" level="3">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4625$</field>
+    <description>Lab: Windows failed logon (4625).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,lab_detection,</group>
+  </rule>
+
+  <rule id="100111" level="10" frequency="10" timeframe="300">
+    <if_matched_sid>100110</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>Lab: repeated 4625 for one account from one source in five minutes.</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,lab_detection,</group>
+  </rule>
+
+  <rule id="100112" level="10" frequency="8" timeframe="600">
+    <if_matched_sid>100110</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <different_field>win.eventdata.targetUserName</different_field>
+    <description>Lab: 4625 for many accounts from one source (spray pattern).</description>
+    <mitre>
+      <id>T1110.003</id>
+    </mitre>
+    <group>authentication_failures,lab_detection,</group>
+  </rule>
+
+  <rule id="100120" level="3">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4771$</field>
+    <field name="win.eventdata.status">^0x18$</field>
+    <description>Lab: Kerberos pre-authentication failed (4771, 0x18).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,lab_detection,</group>
+  </rule>
+
+  <rule id="100121" level="10" frequency="10" timeframe="300">
+    <if_matched_sid>100120</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>Lab: repeated 4771 for one account from one source.</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,lab_detection,</group>
+  </rule>
+
+  <rule id="100130" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4732$</field>
+    <field name="win.eventdata.targetSid">^S-1-5-32-544$</field>
+    <description>Lab: a member was added to local Administrators.</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>adduser,lab_detection,</group>
+  </rule>
+
+  <rule id="100131" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4728$</field>
+    <field name="win.eventdata.targetSid" type="pcre2">-51[289]$</field>
+    <description>Lab: a member was added to a privileged domain group (SID suffix 512, 518, or 519).</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>adduser,lab_detection,</group>
+  </rule>
+
+  <rule id="100132" level="8">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4720$</field>
+    <description>Lab: a user account was created (4720).</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>adduser,lab_detection,</group>
+  </rule>
+
+  <rule id="100140" level="8">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4104$</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)-enc(odedcommand)?|frombase64string|invoke-expression|downloadstring</field>
+    <description>Lab: PowerShell script block contains an encoded-command or download token.</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>lab_detection,</group>
+  </rule>
+
+  <rule id="100141" level="12">
+    <if_sid>100140</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(-enc(odedcommand)?|frombase64string)</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(downloadstring|downloadfile|invoke-expression)</field>
+    <description>Lab: encoded PowerShell block also downloads or calls Invoke-Expression.</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+    <group>lab_detection,</group>
+  </rule>
+
+  <rule id="100150" level="10">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.ticketEncryptionType">^0x17$</field>
+    <field name="win.eventdata.status">^0x0$</field>
+    <description>Lab: Kerberos service ticket requested with RC4.</description>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+    <group>lab_detection,</group>
+  </rule>
+
+  <rule id="100151" level="0">
+    <if_sid>100150</if_sid>
+    <field name="win.eventdata.serviceName" type="pcre2">(?i)(^krbtgt$|\$$)</field>
+    <description>Lab: ignore RC4 tickets for krbtgt refresh and computer accounts.</description>
+  </rule>
+
+  <rule id="100160" level="8">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4698$</field>
+    <description>Lab: a scheduled task was created (4698).</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>lab_detection,</group>
+  </rule>
+
+  <rule id="100161" level="8">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^7045$</field>
+    <description>Lab: a service was installed (7045).</description>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>lab_detection,</group>
+  </rule>
+
+  <rule id="100170" level="8">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">^13$</field>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)CurrentVersion\\Run(Once)?</field>
+    <description>Lab: Sysmon saw a Run or RunOnce value set.</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+    <group>lab_detection,</group>
+  </rule>
+
+  <rule id="100180" level="10">
+    <if_group>web,accesslog</if_group>
+    <regex type="pcre2">(?i)(\.\./|%2e%2e%2f|%2e%2e/|%252e%252e)</regex>
+    <description>Lab: path traversal token in a web log.</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,lab_detection,</group>
+  </rule>
+
+  <rule id="100181" level="10">
+    <if_group>web,accesslog</if_group>
+    <regex type="pcre2">(?i)(union(\s+all)?\s+select|\sor\s+1=1)</regex>
+    <description>Lab: SQL-shaped token in a web log.</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,lab_detection,</group>
+  </rule>
+
+  <rule id="100182" level="7">
+    <if_group>web,accesslog</if_group>
+    <regex type="pcre2">(?i)(nikto|sqlmap|dirbuster|gobuster|masscan)</regex>
+    <description>Lab: scanner name in a web log.</description>
+    <mitre>
+      <id>T1595</id>
+    </mitre>
+    <group>web,lab_detection,</group>
+  </rule>
+
+  <rule id="100190" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^1102$</field>
+    <description>Lab: the security audit log was cleared (1102).</description>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+    <group>logs_cleared,lab_detection,</group>
+  </rule>
+
+</group>

@@ -1,0 +1,31 @@
+title: A service was installed
+id: a8c3e6f1-2b59-4d74-9e06-5f1a8c3d7b88
+status: experimental
+description: >
+  System event 7045 records installation of a service. Compare ServiceName
+  and ImagePath with the clean snapshot. A new service that points at a
+  user-writable path is the case to open first.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+  - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-7045
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  condition: selection
+fields:
+  - ServiceName
+  - ImagePath
+  - ServiceType
+  - AccountName
+falsepositives:
+  - Driver and agent installs, including Sysmon and the Wazuh agent
+  - Windows Update
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1543.003

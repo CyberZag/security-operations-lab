@@ -1,0 +1,13 @@
+# Synthetic fixture for unit tests. Not a reputation feed and not a lab finding.
+10.10.10.10
+10.10.10.10
+203.0.113.50
+192.0.2.10
+198.51.100.8
+lab.example
+https://intranet.lab.example/news
+0123456789abcdef0123456789abcdef
+alice@lab.example
+not an indicator
+fe80::1
+2001:db8::10

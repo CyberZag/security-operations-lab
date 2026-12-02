@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+output/
+*.evtx
+.DS_Store
+testResults.xml
+TestResults.xml
+
+# Operator captures stay local until you choose to add a specific file.
+evidence/**
+!evidence/README.md

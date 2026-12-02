@@ -1,0 +1,26 @@
+title: Security audit log cleared
+id: aa11c2d3-4e5f-4a6b-8c7d-9e0f1a2b3c4d
+status: experimental
+description: >
+  Event 1102 records that the security audit log was cleared. Treat this as
+  high in the lab. Confirm whether you cleared it. If you did not, the
+  interesting question is what happened just before the clear, on every
+  other log that is still intact (Sysmon, PowerShell, the SIEM copy).
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-1102
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - You cleared the log on purpose during a lab reset
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001

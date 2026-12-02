@@ -1,0 +1,28 @@
+title: Inbound mail failed DMARC or SPF in the phishparse report
+id: c7e2a184-9b30-4f56-a1d2-8e5c0b7a4d63
+status: experimental
+description: >
+  Matches the JSON report from seclab-phish when SPF or DMARC failed.
+  Ship that JSON into the lab SIEM only for mail you are allowed to parse.
+  Field names are the tool's schema_version 1 report, flattened so the
+  finding id is a keyword. This rule does not claim a mailbox compromise.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1566/
+  - https://dmarc.org/overview/
+logsource:
+  product: seclab
+  service: phishparse
+detection:
+  keywords:
+    - "spf_fail"
+    - "dmarc_fail"
+  condition: keywords
+falsepositives:
+  - A mailing list that breaks SPF alignment
+  - A lab sample in samples/email
+level: medium
+tags:
+  - attack.initial_access
+  - attack.t1566

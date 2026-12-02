@@ -1,0 +1,33 @@
+title: Encoded PowerShell block that also downloads or invokes
+id: 4c8a2e17-6b90-4d35-a1f8-9e0c7b3d6a66
+status: experimental
+description: >
+  Tighter 4104 hunt. The script block contains an encoded-command marker
+  and also a download or Invoke-Expression marker. Still a heuristic. Read
+  the script block before you call it malicious.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_logging_windows
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection:
+    EventID: 4104
+  encoded:
+    - "-enc"
+    - "-encodedcommand"
+    - "frombase64string"
+  stage:
+    - "downloadstring"
+    - "downloadfile"
+    - "invoke-expression"
+  condition: selection and encoded and stage
+falsepositives:
+  - An admin script that encodes a download on purpose
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

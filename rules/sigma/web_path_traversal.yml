@@ -1,0 +1,30 @@
+title: Web log path traversal token
+id: 5f1c8a27-6e93-4b40-a1d8-7c2e9b4d0a10
+status: experimental
+description: >
+  A web server log line contains a path traversal token. Keyword match is
+  deliberate: it works before the log parser is perfect, and it will also
+  match the token if it appears in a referrer or a user agent. Move the
+  check to the URL path once the parser extracts one.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1190/
+  - https://owasp.org/www-community/attacks/Path_Traversal
+logsource:
+  category: webserver
+detection:
+  keywords:
+    - "../"
+    - "..%2f"
+    - "%2e%2e%2f"
+    - "%2e%2e/"
+    - "%252e%252e"
+  condition: keywords
+falsepositives:
+  - A blog post or a scanner signature stored in a URL you requested on purpose
+  - The DVWA exercise on LAB-VULN01
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190

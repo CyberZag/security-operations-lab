@@ -1,0 +1,31 @@
+title: Web scanner name in a log line
+id: b2d6f084-7a15-4c3e-9e68-4f0c1a8b5d32
+status: experimental
+description: >
+  A web log line contains the name of a common scanner or exploit tool.
+  Scope this to the user-agent field when your parser has one. Until then
+  it is a keyword hunt against LAB-WEB01 and LAB-VULN01.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1595/
+  - https://attack.mitre.org/techniques/T1190/
+logsource:
+  category: webserver
+detection:
+  keywords:
+    - "nikto"
+    - "sqlmap"
+    - "dirbuster"
+    - "gobuster"
+    - "masscan"
+  condition: keywords
+falsepositives:
+  - A page or a lab note that mentions the tool by name
+  - Your own exercise from LAB-KALI
+level: medium
+tags:
+  - attack.reconnaissance
+  - attack.initial_access
+  - attack.t1595
+  - attack.t1190

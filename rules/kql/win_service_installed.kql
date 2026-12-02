@@ -1,0 +1,8 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// 7045 is in the System log. Winlogbeat and the Azure Monitor Agent may land it in Event or SecurityEvent.
+// If this query returns nothing, check the table your collector actually uses, then keep the same filter.
+Event
+| where TimeGenerated > ago(7d)
+| where EventID == 7045
+| project TimeGenerated, Computer, EventData
