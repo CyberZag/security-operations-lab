@@ -1,0 +1,22 @@
+From: Lab Notices <notices@xn--lb-7kc.example>
+To: Alice Example <alice@lab.example>
+Reply-To: Lab Notices <notices@xn--lb-7kc.example>
+Return-Path: <notices@xn--lb-7kc.example>
+Subject: [SYNTHETIC LAB SAMPLE] Notes from the lab directory
+Date: Wed, 02 Dec 2026 17:10:00 +0000
+Message-ID: <synthetic-lookalike-001@xn--lb-7kc.example>
+X-Lab-Sample: synthetic
+Authentication-Results: mx.lab.example; spf=pass smtp.mailfrom=xn--lb-7kc.example; dkim=pass header.d=xn--lb-7kc.example; dmarc=pass header.from=xn--lb-7kc.example
+Received: from mail.xn--lb-7kc.example (mail.xn--lb-7kc.example [198.51.100.20]) by mx.lab.example with ESMTPS id synthetic3 for <alice@lab.example>; Wed, 02 Dec 2026 17:10:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+This message is a fabricated lab sample. It was not sent.
+It does not refer to a real organization.
+
+The From domain is the punycode label xn--lb-7kc, which decodes to a
+confusable of lab.example. SPF, DKIM, and DMARC can still pass for the
+sender's own domain. Pass means the sending domain authorized the mail.
+It does not mean the domain is one your users should trust.
+
+Status page: https://lab.example/status

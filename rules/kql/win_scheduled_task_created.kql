@@ -1,0 +1,7 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// 4698 scheduled task created. Compare TaskName with your clean snapshot.
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4698
+| project TimeGenerated, Computer, SubjectUserName, TaskName

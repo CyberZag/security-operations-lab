@@ -1,0 +1,14 @@
+<!--
+  Snippet for a lab agent. Merge it into the agent's ossec.conf.
+  Do not commit a <client_key> or an enrollment password.
+  Manager address is the lab SIEM. Protocol tcp, port 1514.
+-->
+<ossec_config>
+  <client>
+    <server>
+      <address>10.10.10.60</address>
+      <port>1514</port>
+      <protocol>tcp</protocol>
+    </server>
+  </client>
+</ossec_config>

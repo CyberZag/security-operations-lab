@@ -1,0 +1,23 @@
+# Lab auditd rules for LAB-WEB01 and, if you want the extra noise, LAB-VULN01.
+# Do not point auditd at a host you do not own.
+# Load with: sudo augenrules --load
+# Then record the output of: sudo auditctl -l
+# The root execve watch is noisy. Remove it if the SIEM disk fills.
+# This file does not set -e 2. Immutable mode is useful during an exercise
+# and annoying during a rebuild. Decide when you are at the console.
+
+-w /etc/passwd -p wa -k lab_identity
+-w /etc/shadow -p rwa -k lab_identity
+-w /etc/group -p wa -k lab_identity
+-w /etc/gshadow -p wa -k lab_identity
+-w /etc/sudoers -p wa -k lab_sudo
+-w /etc/sudoers.d -p wa -k lab_sudo
+-w /etc/ssh/sshd_config -p wa -k lab_ssh
+-w /etc/nginx -p wa -k lab_webconf
+-w /etc/apache2 -p wa -k lab_webconf
+-w /var/www/html -p wa -k lab_webroot
+-w /etc/crontab -p wa -k lab_cron
+-w /etc/cron.d -p wa -k lab_cron
+-w /var/spool/cron -p wa -k lab_cron
+-w /etc/systemd/system -p wa -k lab_systemd
+-a always,exit -F arch=b64 -S execve -F euid=0 -k lab_root_exec

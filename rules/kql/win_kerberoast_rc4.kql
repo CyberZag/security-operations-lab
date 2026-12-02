@@ -1,0 +1,11 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// 4769 RC4 (0x17), success, not krbtgt, not a computer account.
+SecurityEvent
+| where TimeGenerated > ago(1d)
+| where EventID == 4769
+| where TicketEncryptionType == "0x17"
+| where Status == "0x0"
+| where ServiceName != "krbtgt"
+| where ServiceName !endswith "$"
+| project TimeGenerated, Computer, ServiceName, TargetUserName, IpAddress, TicketEncryptionType

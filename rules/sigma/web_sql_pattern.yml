@@ -1,0 +1,29 @@
+title: Web log SQL-shaped token
+id: 8b4e2c61-0d75-4a93-b6f2-1e5a7c9d3b21
+status: experimental
+description: >
+  A web log line contains a token often seen in SQL injection attempts.
+  This is a coarse filter for the lab web logs. It is not proof of
+  injection, and a normal application can log the word "select". Prefer
+  the query string, and exclude static files, once you have a parser.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1190/
+  - https://owasp.org/www-community/attacks/SQL_Injection
+logsource:
+  category: webserver
+detection:
+  keywords:
+    - "union select"
+    - "union all select"
+    - " or 1=1"
+    - "' or"
+  condition: keywords
+falsepositives:
+  - Application traffic that includes those words in a search box
+  - The DVWA exercise on LAB-VULN01
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190

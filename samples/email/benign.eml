@@ -1,0 +1,18 @@
+From: Alice Example <alice@lab.example>
+To: Bob Example <bob@lab.example>
+Reply-To: Alice Example <alice@lab.example>
+Return-Path: <alice@lab.example>
+Subject: [SYNTHETIC LAB SAMPLE] Maintenance window reminder
+Date: Wed, 02 Dec 2026 15:00:00 +0000
+Message-ID: <synthetic-benign-001@lab.example>
+X-Lab-Sample: synthetic
+Authentication-Results: mx.lab.example; spf=pass smtp.mailfrom=lab.example; dkim=pass header.d=lab.example; dmarc=pass header.from=lab.example
+Received: from mail.lab.example (mail.lab.example [10.10.10.20]) by mx.lab.example with ESMTPS id synthetic1 for <bob@lab.example>; Wed, 02 Dec 2026 15:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+This message is a fabricated lab sample. It was not sent.
+It does not refer to a real organization.
+
+The lab network maintenance window is recorded in the lab notes.
+Intranet: https://intranet.lab.example/news

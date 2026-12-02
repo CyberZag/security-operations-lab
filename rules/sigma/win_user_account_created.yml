@@ -1,0 +1,30 @@
+title: Windows user account created
+id: f30c5b82-1a47-4d69-8e15-7b2a9c0d4e51
+status: experimental
+description: >
+  Event 4720 records creation of a user account. In this lab that happens
+  during the build. After the baseline snapshot, a 4720 that you did not
+  make is worth opening, especially when a 4732 follows it.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4720
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+fields:
+  - SubjectUserName
+  - TargetUserName
+  - SamAccountName
+falsepositives:
+  - The lab build itself
+  - A software installer creating a service account
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136.001

@@ -1,0 +1,8 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// Replace LabWebLogs with the table you create for nginx or Apache access logs.
+LabWebLogs
+| where TimeGenerated > ago(1d)
+| where Request has_any ("../", "%2e%2e", "union select", "union all select", " or 1=1")
+    or UserAgent has_any ("nikto", "sqlmap", "dirbuster", "gobuster", "masscan")
+| project TimeGenerated, Host, SourceIp, Method, Request, StatusCode, UserAgent

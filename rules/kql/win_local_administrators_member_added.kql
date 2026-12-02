@@ -1,0 +1,8 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// 4732 into local Administrators (S-1-5-32-544).
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4732
+| where TargetSid == "S-1-5-32-544"
+| project TimeGenerated, Computer, SubjectUserName, SubjectDomainName, MemberName, MemberSid, TargetUserName

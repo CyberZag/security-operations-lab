@@ -1,0 +1,51 @@
+<!--
+  Lab Sysmon config. It is a starting filter, not a full enterprise config.
+  Download Sysmon from Microsoft, check the Authenticode signature, and
+  install with:
+    sysmon64.exe -accepteula -i C:\Lab\lab-sysmon.xml
+  Schema reference:
+    https://learn.microsoft.com/sysinternals/downloads/sysmon
+  Review excludes before you copy this onto LAB-DC01 or LAB-WS01.
+  Excluding destination port 1514/1515 drops Wazuh agent traffic. It also
+  hides anything else that uses those ports. Record that tradeoff.
+-->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <CheckRevocation/>
+  <EventFiltering>
+    <RuleGroup name="process-create" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <Image condition="is">C:\Windows\System32\csrss.exe</Image>
+        <Image condition="is">C:\Windows\System32\wininit.exe</Image>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <RuleGroup name="network" groupRelation="or">
+      <NetworkConnect onmatch="exclude">
+        <DestinationIp condition="is">127.0.0.1</DestinationIp>
+        <DestinationIp condition="is">::1</DestinationIp>
+        <DestinationPort condition="is">1514</DestinationPort>
+        <DestinationPort condition="is">1515</DestinationPort>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <RuleGroup name="registry-run-keys" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\RunOnce</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+
+    <RuleGroup name="startup-files" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">\Start Menu\Programs\Startup\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <RuleGroup name="dns" groupRelation="or">
+      <DnsQuery onmatch="exclude">
+        <QueryName condition="is">localhost</QueryName>
+      </DnsQuery>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

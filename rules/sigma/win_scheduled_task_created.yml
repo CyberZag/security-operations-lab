@@ -1,0 +1,32 @@
+title: Scheduled task created
+id: 6d2f8a15-9c40-4e7b-b183-2a5c7e9d0b77
+status: experimental
+description: >
+  Event 4698 records creation of a scheduled task, including the task
+  content when the audit policy is in place. Attackers use tasks for
+  persistence (T1053.005). Windows and installers create tasks too. Do not
+  exclude \\Microsoft\\Windows\\ until you have a baseline, because that
+  path is also a hiding place.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4698
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4698
+  condition: selection
+fields:
+  - SubjectUserName
+  - TaskName
+falsepositives:
+  - Windows setup and application installers
+  - The Wazuh agent or Sysmon install in this lab
+level: medium
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005

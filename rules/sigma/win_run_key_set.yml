@@ -1,0 +1,32 @@
+title: Run or RunOnce registry value set
+id: 3e7b1d90-4a62-4c85-8f19-6d0b2e4a8c99
+status: experimental
+description: >
+  Sysmon registry set (event 13, category registry_set) on a Run or RunOnce
+  key. This is a common persistence location (T1547.001). Installers write
+  here too. The lab Sysmon config in configs/sysmon includes these paths.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+  - https://learn.microsoft.com/sysinternals/downloads/sysmon
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains:
+      - '\CurrentVersion\Run'
+      - '\CurrentVersion\RunOnce'
+  condition: selection
+fields:
+  - Image
+  - TargetObject
+  - Details
+falsepositives:
+  - Application installers adding a startup entry
+  - Your own lab tooling
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1547.001

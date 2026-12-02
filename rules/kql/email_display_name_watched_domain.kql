@@ -1,0 +1,12 @@
+// Lab rule. Confirm table and column names against your SIEM before use.
+// This file does not contain a result from a workspace.
+// Optional Microsoft 365 path. Replace the watched list with domains you own.
+// A display name that mentions your domain while the address does not is a phish signal, not a verdict.
+let Watched = dynamic(["lab.example"]);
+EmailEvents
+| where Timestamp > ago(1d)
+| where EmailDirection == "Inbound"
+| extend SenderDomain = tostring(split(SenderFromAddress, "@")[1])
+| where SenderDomain !in (Watched)
+| where SenderDisplayName has_any (Watched)
+| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderDisplayName, Subject, DeliveryAction

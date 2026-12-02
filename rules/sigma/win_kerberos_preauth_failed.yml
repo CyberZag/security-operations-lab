@@ -1,0 +1,32 @@
+title: Kerberos pre-authentication failed
+id: c5e8a1d4-6f27-4c9b-a0e3-8b1d4f7a6c44
+status: experimental
+description: >
+  Event 4771 records a failed Kerberos pre-authentication. Status 0x18 is
+  KDC_ERR_PREAUTH_FAILED, the usual bad-password result. Aggregate it the
+  same way as 4625. A single 4771 is a hunt. The correlation is the page.
+author: Zagros Saeedi
+date: 2026-12-02
+references:
+  - https://attack.mitre.org/techniques/T1110/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4771
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4771
+    Status: "0x18"
+  condition: selection | count() by TargetUserName, IpAddress > 10
+timeframe: 5m
+fields:
+  - TargetUserName
+  - IpAddress
+  - Status
+falsepositives:
+  - A clock skew problem can produce Kerberos failures that are not password guesses
+  - A lab exercise you ran on purpose
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1110
