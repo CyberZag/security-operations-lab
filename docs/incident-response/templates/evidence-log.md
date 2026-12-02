@@ -16,4 +16,4 @@ Files
   Host:
 ```
 
-Lab evidence slots for the portfolio are listed in [evidence/README.md](../../../evidence/README.md). A case file and a portfolio slot are not the same thing. I copy into `evidence/` only what I am willing to publish.
+Lab evidence slots are listed in [evidence/README.md](../../../evidence/README.md). A case file and a published evidence slot are not the same thing. I copy into `evidence/` only what I am willing to publish.

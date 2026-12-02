@@ -12,7 +12,7 @@ Source: `LAB-KALI`. Target: `http://10.10.10.50` only. `LAB-WEB01` is not the ta
 
 1. Confirm the container or the process is bound to `10.10.10.50`, not to every interface. `ss -lptn` on `LAB-VULN01` is the check.
 2. Use the DVWA lessons for SQL injection and for command injection at the security level the upstream guide uses for a first run.
-3. Export the web access log for that time window. Do not copy the whole lesson's payload into the portfolio if a trimmed log line plus the rule id tells the story.
+3. Export the web access log for that time window. Do not copy the whole lesson's payload into git if a trimmed log line plus the rule id tells the story.
 
 ## What I expect in the logs
 

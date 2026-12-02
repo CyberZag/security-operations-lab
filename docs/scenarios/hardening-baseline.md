@@ -57,4 +57,4 @@ Save as: `evidence/scenario-harden-01.json`
 
 > Slot empty. Add your own capture. Do not invent command output.
 
-A Fail I have not fixed is a better portfolio artifact than a report I edited until it was green.
+A Fail I have not fixed is a better lab record than a report I edited until it was green.

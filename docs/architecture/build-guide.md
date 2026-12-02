@@ -6,7 +6,7 @@ I follow this in order. I do not skip the isolation check at the end because the
 
 I install one hypervisor and I stick to it. VirtualBox, VMware Workstation, and Proxmox are all capable of this lab. I do not mix a VM created for one of them into another without a reason.
 
-I download ISOs from the publishers listed in the VM spec page. I record the file name and the checksum the publisher published, and I compare. The comparison output goes in an evidence slot when I want it in the portfolio. I do not invent a checksum.
+I download ISOs from the publishers listed in the VM spec page. I record the file name and the checksum the publisher published, and I compare. The comparison output goes in an evidence slot when I want to keep it. I do not invent a checksum.
 
 I create a folder for snapshots and I confirm the disk has room for two copies of the Windows VMs. Snapshots are not free.
 
@@ -233,7 +233,7 @@ I revert to the pre-exercise snapshot when the exercise changed the guest and I 
 
 ## Optional Sentinel path
 
-I do this only after the on-premises pipeline works, and only in a tenant I control. The KQL in `rules/kql/` is written for that path and for a local workspace. Sentinel needs egress from one forwarder, not from every VM. I put that forwarder role on `LAB-SIEM01` during a maintenance window, I use a resource group and a Log Analytics workspace I can delete, and I do not ingest the noisiest process-creation channel until I have filtered it. AZ-104 is the administration side of that work: resource group, RBAC, and the workspace. It is not a claim that I run Sentinel for an employer.
+I do this only after the on-premises pipeline works, and only in a tenant I control. The KQL in `rules/kql/` is written for that path and for a local workspace. Sentinel needs egress from one forwarder, not from every VM. I put that forwarder role on `LAB-SIEM01` during a maintenance window, I use a resource group and a Log Analytics workspace I can delete, and I do not ingest the noisiest process-creation channel until I have filtered it. AZ-104 is the administration side of that work: resource group, RBAC, and the workspace. Writing that down is not a claim that a Sentinel workspace exists.
 
 No workspace ID, no shared key, and no tenant ID belongs in this repository.
 

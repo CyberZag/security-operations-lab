@@ -1,6 +1,6 @@
 # Lab architecture
 
-The lab is a small forest and a small web tier on a network that does not route to my home LAN. I built it so I can practice the work a security engineering internship actually contains: getting logs into one place, writing detections I can explain, hardening the same hosts I attacked inside the lab, and writing the incident notes afterward.
+The lab is a small forest and a small web tier on a network that does not route to my home LAN. I use it to get logs into one place, write detections I can explain, harden the same hosts I exercise inside the lab, and write the incident notes afterward.
 
 ```mermaid
 flowchart TB
@@ -63,7 +63,7 @@ I pick one Windows shipper per host. Running the Wazuh agent and Winlogbeat on t
 
 **Wazuh as the default SIEM.** The manager, the dashboard, and the agents stay on `10.10.10.0/24`. I do not need an internet path to practice detection. Elastic is the same shape if I already know Beats. Microsoft Sentinel is an optional later path, documented in the log onboarding guide, because it needs a tenant and an egress path and it costs money.
 
-**UTC in the SIEM, Toronto time on the desktop.** I live in Toronto. The VMs use `America/Toronto` so the console matches the clock on the wall. Queries and timelines use UTC. Mixing those up is how a 4625 and a web log stop lining up.
+**UTC in the SIEM, Toronto time on the desktop.** The VMs use `America/Toronto` so the console matches that clock. Queries and timelines use UTC. Mixing those up is how a 4625 and a web log stop lining up.
 
 **Snapshots are the rollback plan.** I snapshot before an exercise and I revert after a destructive one. Reverting a lab VM is a valid eradication step in this environment. I still write down what the logs showed, because the snapshot does not preserve the lesson.
 

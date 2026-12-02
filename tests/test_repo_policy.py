@@ -14,6 +14,12 @@ BANNED = (
     re.compile(r"\bpentester\b", re.IGNORECASE),
     re.compile(r"\bSOC analyst\b", re.IGNORECASE),
     re.compile(r"security engineer(?!ing)", re.IGNORECASE),
+    re.compile(r"\bTMX\b"),
+    re.compile(r"internship", re.IGNORECASE),
+    re.compile(r"candidate for", re.IGNORECASE),
+    re.compile(r"\bseeking\b", re.IGNORECASE),
+    re.compile(r"\bopen to\b", re.IGNORECASE),
+    re.compile(r"\btargeting\b", re.IGNORECASE),
 )
 
 TEXT_SUFFIXES = {

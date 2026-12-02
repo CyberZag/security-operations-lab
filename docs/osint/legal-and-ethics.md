@@ -1,6 +1,6 @@
 # OSINT legal and ethics
 
-This is not legal advice. I am not a lawyer. The rule I actually follow is shorter than the law: I collect public information about a domain I own, or I practice the method on `northpier.example`, which is not a real organization. I do not collect against TMX Group, an employer, a school, a person who has not agreed, or a company I am curious about.
+This is not legal advice. I am not a lawyer. The rule I actually follow is shorter than the law: I collect public information about a domain I own, or I practice the method on `northpier.example`, which is not a real organization. I do not collect against a real company, a school, a person who has not agreed, or a system I do not own.
 
 `northpier.example` is a fictional name in this repository. The `.example` TLD is reserved by RFC 2606 and is not delegated. Queries against it are a paperwork exercise. They should not return a live business. If a tool returns data anyway, I treat that as a tool quirk and I do not build a story on it.
 
@@ -12,13 +12,13 @@ This is not legal advice. I am not a lawyer. The rule I actually follow is short
 
 ## Not authorized
 
-- Any real company, including one I might apply to. Reading their public website as a member of the public is ordinary. Building a target package, enumerating their employees, or searching breach data for their staff is not part of this portfolio and I do not do it.
+- Any real company. Reading their public website as a member of the public is ordinary. Building a target package, enumerating their employees, or searching breach data for their staff is not part of this lab and I do not do it.
 - Scanning the internet from home. Shodan and Censys are searches of databases those companies already collected, under their terms. They are not permission to run mass scanning.
 - A list of email addresses I do not have a reason to hold.
 
 ## People
 
-The fictional names in the template (Morgan Hale, Priya Shah, Jonah Berg) are not real subjects. I do not run people-search products against a real person to fill a portfolio. If I ever do people OSINT, it will be against myself, or against a person who asked me to, in writing.
+The fictional names in the template (Morgan Hale, Priya Shah, Jonah Berg) are not real subjects. I do not run people-search products against a real person to fill a report. If I ever do people OSINT, it will be against myself, or against a person who asked me to, in writing.
 
 ## Breach data
 

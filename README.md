@@ -2,9 +2,9 @@ Lab environment. Isolated, not production. Authorized testing only.
 
 # Security operations lab
 
-I am Zagros Saeedi. I live in Toronto, and I am a candidate for security engineering internships and for junior security and IT roles. The role I most want is the TMX Group Security Engineering internship. This repository is the lab I use to practice the work that kind of role asks for: build an isolated environment, get logs into one place, write detections I can explain, analyze a suspicious message, and write the incident notes afterward.
+This is an isolated virtual lab for log pipelines, detection rules, email-header analysis, host hardening, and incident handling. The network does not route to the home LAN. Exercises stay on systems I own. Evidence slots stay empty until I add a capture I produced.
 
-I hold CompTIA Security+, CySA+, Network+, Linux+, Cloud+, and A+, and Microsoft Certified: Azure Administrator Associate (AZ-104). The lab is where I apply that material on systems I own. It is not a production network, it is not an engagement, and it is not a claim that I have done this work for an employer.
+Zagros Saeedi. CompTIA Security+, CySA+, Network+, Linux+, Cloud+, A+; Microsoft AZ-104. [cyberzag.github.io](https://cyberzag.github.io) · [LinkedIn](https://www.linkedin.com/in/zagros-saeedi-263638257)
 
 Evidence slots in `evidence/` are empty until I add a capture I actually produced. I do not publish alert counts, timings, or tool output I have not collected. The Python tests and the PowerShell tests check the tools. They do not describe the hypervisor.
 
@@ -39,7 +39,7 @@ flowchart TB
 
 The full diagram, the IP plan, and the build steps are in [docs/architecture/overview.md](docs/architecture/overview.md). Read [the rules of engagement](docs/architecture/rules-of-engagement.md) before building anything.
 
-## Skills this repo is meant to show
+## What this lab demonstrates
 
 | Competency | Where it shows up | Related study |
 | --- | --- | --- |
