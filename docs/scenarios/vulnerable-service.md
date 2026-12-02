@@ -45,5 +45,3 @@ The vulnerable host is not a server I keep. Hardening here means:
 Capture: the service name and port from your inventory, the log source you checked, and whether a rule in this repo matched. "No rule matched" is a valid result.
 
 Save as: `evidence/scenario-service-01.txt`
-
-> Slot empty. Add your own capture. Do not invent command output.

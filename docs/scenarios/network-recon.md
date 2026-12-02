@@ -25,7 +25,7 @@ For a service inventory I use Nmap's own documentation for version detection, I 
 This is a field dictionary, not a capture.
 
 - If the target is Windows and the scan touches ports, the firewall log or Sysmon event 3 can show inbound connections from `10.10.10.10`.
-- A discovery that only pings may be almost invisible. That is a useful result. Ping is a weak detection. I do not invent a flood of alerts to make the SIEM look busy.
+- A discovery that only pings may be almost invisible. That is a useful result. Ping is a weak detection.
 - On `LAB-WEB01`, a port scan that reaches 443 shows up as connections in the firewall log or in `ss` accounting if I was watching at the time. The web Sigma rules do not fire on a TCP handshake. They fire on HTTP content. I should not "confirm" the web rule with a ping.
 
 ## Detection
@@ -47,5 +47,3 @@ The defender's question is whether I can see `10.10.10.10` talking to hosts it s
 Capture: your `nmap -sn` output and a one-line diff against the IP plan.
 
 Save as: `evidence/scenario-nmap-01.txt`
-
-> Slot empty. Add your own capture. Do not invent command output.

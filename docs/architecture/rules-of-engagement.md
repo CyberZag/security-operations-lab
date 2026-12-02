@@ -4,7 +4,7 @@ This lab is mine. I run it to practice detection, logging, hardening, and incide
 
 ## Authorization
 
-I authorize testing only on virtual machines I created, on the lab network in [the IP plan](network-and-ip-plan.md). I do not have authorization for any other system: not a school network, not an ISP network, and not a system someone else owns.
+I authorize testing only on virtual machines I created, on the lab network in [the IP plan](network-and-ip-plan.md). I do not have authorization from any employer, school, or ISP.
 
 ## In scope
 
@@ -18,7 +18,7 @@ I authorize testing only on virtual machines I created, on the lab network in [t
 
 - The home LAN, the apartment building, neighbors, public Wi-Fi, and the internet, except the maintenance proxy path in [update path](update-path.md).
 - Work, school, and any network I do not own.
-- Any company, and any system whose owner has not given me written permission. This repository is not that permission.
+- Any organization or system whose owner has not given me written permission. This repository is not that permission.
 - Real customer data, real mailboxes that are not mine, production logs, and credentials I use anywhere else.
 - Scanning, spraying, or "just checking" an address because it showed up in a log from outside the lab. If that happens, I stop and I investigate how the lab leaked.
 

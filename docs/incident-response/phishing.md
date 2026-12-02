@@ -22,7 +22,7 @@ Parser installed. Watched domain list current. I know which lab mailbox is in pl
 
 ## Eradication
 
-- Lab mailbox rule or filter that dropped the message, if I have a mail server in the lab. If I do not, I write "no mail server in the lab" and I do not invent a block list.
+- Lab mailbox rule or filter that dropped the message, if I have a mail server in the lab. If I do not, I write "no mail server in the lab".
 - If the message created a forwarding rule in a mailbox I control, I remove the rule and I record the forwarder address.
 
 ## Recovery

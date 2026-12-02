@@ -18,7 +18,7 @@ I use this when a person, or I, have a message that might be phishing. The scope
 4. List URLs and attachment names from the report. I do not open the attachment on the workstation that is joined to the domain.
 5. If the band is high, or DMARC failed and a second finding is present, I treat it as a suspicious message and I keep going. If the band is low and the only findings are "SPF none" on a newsletter I recognize, I record why I closed it.
 6. Optional enrichment, with a key, only for URLs I am willing to send to that service.
-7. Check whether anyone reported the same Message-ID, the same sending domain, or the same URL. In the lab this is a short search. I do not invent a campaign size.
+7. Check whether anyone reported the same Message-ID, the same sending domain, or the same URL. In the lab this is a short search.
 
 The Sigma and KQL phishing rules are in `rules/sigma/email_*.yml` and `rules/kql/email_*.kql`. I enable a scheduled rule only after a hunt on data I actually have.
 

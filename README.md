@@ -2,15 +2,17 @@ Lab environment. Isolated, not production. Authorized testing only.
 
 # Security operations lab
 
-This is an isolated virtual lab for log pipelines, detection rules, email-header analysis, host hardening, and incident handling. The network does not route to the home LAN. Exercises stay on systems I own. Evidence slots stay empty until I add a capture I produced.
+This is an isolated virtual lab for log pipelines, detection rules, email-header analysis, host hardening, and incident handling. The network does not route to the home LAN. Exercises stay on systems I own.
 
-Zagros Saeedi. CompTIA Security+, CySA+, Network+, Linux+, Cloud+, A+; Microsoft AZ-104. [cyberzag.github.io](https://cyberzag.github.io) · [LinkedIn](https://www.linkedin.com/in/zagros-saeedi-263638257)
+Zagros Saeedi. CompTIA Security+, CySA+, Network+, Linux+, Cloud+, A+; Microsoft AZ-104. [cyberzag.github.io](https://cyberzag.github.io) · [LinkedIn](https://www.linkedin.com/in/zagros-saeedi-263638257). The lab is where I apply that material on systems I own.
 
-Evidence slots in `evidence/` are empty until I add a capture I actually produced. I do not publish alert counts, timings, or tool output I have not collected. The Python tests and the PowerShell tests check the tools. They do not describe the hypervisor.
+Evidence in evidence/ is captured from my own runs; it is empty in git until added.
 
 ## Architecture
 
 The lab network is `10.10.10.0/24`, host-only or internal, with no route to the home LAN. The only path toward the internet is an update proxy that stays powered off except during a maintenance window. Kali never gets that path.
+
+This range is deliberately separate from the corp.contoso.local environment in my directory and warehouse labs. Attack tooling never shares a domain or network with the production-style design.
 
 ```mermaid
 flowchart TB
@@ -52,7 +54,7 @@ The full diagram, the IP plan, and the build steps are in [docs/architecture/ove
 | Email authentication and phishing triage | Header guide, `seclab-phish`, playbook | Security+, CySA+ |
 | Attack-surface thinking for a name I own | OSINT method, ethics page, report template | Security+ |
 | Incident handling | NIST SP 800-61 playbooks, custody and timeline templates | CySA+, Security+ |
-| Automation and repeatable checks | Python package, Pester tests, GitHub Actions | Practical |
+| Automation and repeatable checks | Python package, Pester tests, GitHub Actions | Python, PowerShell |
 
 ## Repository map
 
@@ -102,3 +104,7 @@ To build the VMs, start at [docs/architecture/build-guide.md](docs/architecture/
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Authorship
+
+Documentation and tooling scaffolding were drafted with AI-assisted tooling and are validated in my lab.

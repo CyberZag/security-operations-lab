@@ -386,10 +386,10 @@ def score_message(parsed: ParsedMessage, watched_domains: list[str]) -> ScoreRes
         host = _host_of_url(url)
         if host:
             domains_to_compare.append(host)
-    for candidate in dict.fromkeys(domains_to_compare):
+    for other in dict.fromkeys(domains_to_compare):
         for base in watched:
-            if is_lookalike(candidate, base):
-                lookalike_hits.append(f"{candidate} ~ {base}")
+            if is_lookalike(other, base):
+                lookalike_hits.append(f"{other} ~ {base}")
     if lookalike_hits:
         findings.append(
             Finding(

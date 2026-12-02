@@ -14,9 +14,6 @@ BANNED = (
     re.compile(r"\bpentester\b", re.IGNORECASE),
     re.compile(r"\bSOC analyst\b", re.IGNORECASE),
     re.compile(r"security engineer(?!ing)", re.IGNORECASE),
-    re.compile(r"\bTMX\b"),
-    re.compile(r"internship", re.IGNORECASE),
-    re.compile(r"candidate for", re.IGNORECASE),
     re.compile(r"\bseeking\b", re.IGNORECASE),
     re.compile(r"\bopen to\b", re.IGNORECASE),
     re.compile(r"\btargeting\b", re.IGNORECASE),
@@ -66,6 +63,22 @@ def test_banned_wording_is_absent() -> None:
         for pattern in BANNED:
             if pattern.search(text):
                 offenders.append(f"{path.relative_to(ROOT)}: {pattern.pattern}")
+    assert offenders == []
+
+
+def test_no_job_language_or_emoji() -> None:
+    terms = ("TMX", "internship", "candidate")
+    emoji = re.compile(
+        "[\U0001f1e6-\U0001f1ff\U0001f300-\U0001faff\u2600-\u27bf\u2194-\u2199\u2b00-\u2bff]",
+    )
+    offenders: list[str] = []
+    for path in _tracked_text_files():
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for term in terms:
+            if re.search(rf"\b{term}\b", text, re.IGNORECASE):
+                offenders.append(f"{path.relative_to(ROOT)}: {term}")
+        if emoji.search(text):
+            offenders.append(f"{path.relative_to(ROOT)}: emoji")
     assert offenders == []
 
 

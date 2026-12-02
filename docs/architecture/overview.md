@@ -1,6 +1,6 @@
 # Lab architecture
 
-The lab is a small forest and a small web tier on a network that does not route to my home LAN. I use it to get logs into one place, write detections I can explain, harden the same hosts I exercise inside the lab, and write the incident notes afterward.
+The lab is a small forest and a small web tier on a network that does not route to my home LAN. I built it so I can practice the core detection and response loop: getting logs into one place, writing detections I can explain, hardening the same hosts I exercise inside the lab, and writing the incident notes afterward.
 
 ```mermaid
 flowchart TB

@@ -46,5 +46,3 @@ OWASP's pages on SQL injection and path traversal are the defender reading. DVWA
 Capture: the access-log line and the SIEM or logtest result.
 
 Save as: `evidence/scenario-web-01.txt`
-
-> Slot empty. Add your own capture. Do not invent command output.

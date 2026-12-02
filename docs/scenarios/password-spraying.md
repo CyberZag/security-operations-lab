@@ -44,5 +44,3 @@ Rules: `win_password_spray.yml`, `win_bruteforce_failed_logon.yml`, `win_kerbero
 Capture: the correlation rule id and the timestamp window. Include a count only if it is copied from the SIEM query you ran.
 
 Save as: `evidence/scenario-spray-01.txt`
-
-> Slot empty. Add your own capture. Do not invent command output.

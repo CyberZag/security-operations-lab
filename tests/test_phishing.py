@@ -71,7 +71,7 @@ def test_lookalike_sample_can_pass_authentication() -> None:
 
 
 @pytest.mark.parametrize(
-    ("candidate", "expected"),
+    ("name", "expected"),
     [
         ("lab.example", False),
         ("mail.lab.example", False),
@@ -82,8 +82,8 @@ def test_lookalike_sample_can_pass_authentication() -> None:
         ("xn--lb-7kc.example", True),
     ],
 )
-def test_lookalike_cases(candidate: str, expected: bool) -> None:
-    assert is_lookalike(candidate, "lab.example") is expected
+def test_lookalike_cases(name: str, expected: bool) -> None:
+    assert is_lookalike(name, "lab.example") is expected
 
 
 def test_unicode_confusable_in_a_constructed_message() -> None:
